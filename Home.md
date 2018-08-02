@@ -75,116 +75,116 @@ The nrds.cfg file will now contain the new token.
 The configurations are now in place for the new cluster.   
 
   
-## 2. Add a Cluster to Monitoring  
+## 3. Add a Cluster to Monitoring  
 
 In this section, a new 'Host Group' is created and assigned a Controller as its initial host member.   
 
-## 2.1. Create a New Host Group Object Definition  
+## 3.1. Create a New Host Group Object Definition  
 
 Host Group objects are used to represent clusters in Nagios.  
 
-### 2.1.1. Log in as root, to flightcenter-nagios2  
+### 3.1.1. Log in as root, to flightcenter-nagios2  
 
-### 2.1.2 Create a directory to store the object definitions specific to a cluster.  
+### 3.1.2 Create a directory to store the object definitions specific to a cluster.  
 
     `mkdir /usr/local/nagios/etc/objects/<cluster>`  
 
-### 2.1.3. Set the ownership of the directory:  
+### 3.1.3. Set the ownership of the directory:  
 
     `chown -R nagios:nagios /usr/local/nagios/etc/objects/<cluster>`  
 
-### 2.1.4. Create a new config file that contains the hostgroup file.  
+### 3.1.4. Create a new config file that contains the hostgroup file.  
 
 You will copy a template for a hostgroup file:  
 
     `cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg`  
     
-### 2.1.5. Replace the CLUSTER placeholders in the new file with suitable values:  
+### 3.1.5. Replace the CLUSTER placeholders in the new file with suitable values:  
 
     `sed -i 's/CLUSTER/<cluster>/g' <cluster>-hostgroup.cfg`  
     
 Example: Replace placeholders in a new Cluster's hostgroup object definition file with the cluster's details:  
 
-## 2.2. Create a Host Object Definition for the Controller  
+## 3.2. Create a Host Object Definition for the Controller  
 
 The controller will be the initial member of the host group.
 
-### 2.2.1. Create a directory to store the host object definitions:
+### 3.2.1. Create a directory to store the host object definitions:
 
 `    mkdir /usr/local/nagios/etc/objects/<cluster>/hosts`
     `cd /usr/local/nagios/etc/objects/<cluster>/hosts`
     
-### 2.2.2 Copy the generic-cluster's controller host definition file:
+### 3.2.2 Copy the generic-cluster's controller host definition file:
 
      `cp /usr/local/nagios/etc/objects/generic-cluster/hosts/controller.pri.CLUSTER.cfg /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>`
 
-### 2.2.3. Replace the placeholders for the new controller object's details:
+### 3.2.3. Replace the placeholders for the new controller object's details:
     
     `sed -i 's/CLUSTER/<cluster>/g' /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>`
 
-## 2.3. Update Nagios Service Configuration
+## 3.3. Update Nagios Service Configuration
 
-### 2.3.1. Open the main Nagios config file:
+### 3.3.1. Open the main Nagios config file:
 
     `vi /usr/local/nagios/etc/nagios.cfg`
 
-### 2.3.2. Insert the following lines to the config file, beneath the text: # Alces Object Definitions
+### 3.3.2. Insert the following lines to the config file, beneath the text: # Alces Object Definitions
 
     `cfg_dir=/usr/local/nagios/etc/objects/<cluster>`
 
-### 2.3.3. Run a sanity check on the syntax and structure of the updated configuration:
+### 3.3.3. Run a sanity check on the syntax and structure of the updated configuration:
 
      `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
 
 The new object definitions should be found and no errors should be present. Correct any that arise before attempting to restart Nagios.
 
-### 2.3.5. Restart Nagios:
+### 3.3.5. Restart Nagios:
 
     `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
 
 Note: && tail -f /usr/local/nagios/var/nagios.login is OPTIONAL and is useful to check the Nagios log file to verify processing.
 
-### 2.3.6. Check the web UI 
+### 3.3.6. Check the web UI 
 
 Navigate to https://flightcenter-nagios2/nagios and navigate to Host Groups in the menu pane to the left of the screen. You will notice, that there is now a new Host Group named <cluster> with a single host named controller. At this point data for this host will be pending as no checks will have been run on the controller.
 
 The next stage is to install the NRDP client on to the controller, so that passive checks will be performed and sent to the NRDP Server: flightcenter-nagios2
 
 
-## 2.4. Install NRDS Clients on Machines to be Monitored
+## 3.4. Install NRDS Clients on Machines to be Monitored
 
-### 2.4.1. SSH to the controller of the cluster that will be monitored by flightcenter-nagios2.
+### 3.4.1. SSH to the controller of the cluster that will be monitored by flightcenter-nagios2.
 
     `ssh <cluster>`
     
-### 2.4.1. Download NRDP Client Installation files:
+### 3.4.1. Download NRDP Client Installation files:
 
     `curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash`
     
 Installation of the Client side checks is now complete. Pay attention over the next few minutes to the Nagios Web UI/Slack for updated messages.
 
 
-## 3. Adding a Host to Monitoring
+## 4. Adding a Host to Monitoring
 
 Preconditions:
 1. Complete (The cluster a node is a member of must have already been added to monitoring).
 
-## 3.1 Adding a Host to Monitoring - Server Side Configuration
+## 4.1 Adding a Host to Monitoring - Server Side Configuration
 
-### 3.1.1. Log in to flightcenter-nagios2 as root and change directory to the Nagios Objects directory:
+### 4.1.1. Log in to flightcenter-nagios2 as root and change directory to the Nagios Objects directory:
 
     `ssh root@nagios2`
     `cd /usr/local/nagios/etc/objects`
 
-### 3.1.2. Run the following command:
+### 4.1.2. Run the following command:
 
     `./sv_add-host-to-hostgroup.sh <short hostname>.pri.<cluster>`
     
-### 3.1.3. Run a sanity check on the Nagios Configuration to ensure the syntax and structure is valid:
+### 4.1.3. Run a sanity check on the Nagios Configuration to ensure the syntax and structure is valid:
 
     `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
     
-### 3.1.3. Restart the Nagios Service:
+### 4.1.3. Restart the Nagios Service:
 
     `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
     
@@ -192,13 +192,13 @@ Login to the Nagios UI on https://flightcenter-nagios2.alces-flight.com/nagios a
     
 You will then be able to see the new Host in the UI, under the list of hosts, with its hostname shown and a status of PENDING.
 
-### 3.2. Adding a Host to a Cluster - Client Side Configuration
+### 4.2. Adding a Host to a Cluster - Client Side Configuration
 
-1. Log in to controller of the cluster, that the new host to be monitored is a member of:
+### 4.2.1. Log in to controller of the cluster, that the new host to be monitored is a member of:
 
     `ssh <cluster>`
 
-2. Run the following command:
+### 4.2.2. Run the following command:
 
 pdsh -w <short hostname of the target host> 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'
 
@@ -208,9 +208,9 @@ pdsh -w <short hostname of the target host> 'curl https://raw.githubusercontent.
 `[root@controller [nextgen2] ~]# pdsh -w infra02 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'`
 `**********************************************************************************************************************`
 
-## 3.1. Adding Multiple Hosts to a Cluster - Server Side Configuration
+## 4.3. Adding Multiple Hosts to a Cluster - Server Side Configuration
 
-### 3.1.1. Obtain list of cluster member's short hostnames
+### 4.3.1. Obtain list of cluster member's short hostnames
 
 Log in to the controller of the cluster to be monitored and run:
 
@@ -233,7 +233,7 @@ Example: Obtaining a list of nodes and adding two nodes at once to Nagios Server
 
 Two nodes to be added: admin01 and admin02:, 
 
-### 3.1.2. Copy the names of the nodes to be added to a new file on the Nagios Server:
+### 4.3.2. Copy the names of the nodes to be added to a new file on the Nagios Server:
 
 `    cd /usr/local/nagios/etc/objects`
     
@@ -241,7 +241,7 @@ Two nodes to be added: admin01 and admin02:,
     
     Paste the nodes in to the newhosts.txt file, then save and close the file.
     
-### 3.1.3. Run the following script:
+### 4.3.3. Run the following script:
 
     `./sv_add-hosts-to-hostgroup.sh <name of file> <cluster>`
     
@@ -252,61 +252,55 @@ Two nodes to be added: admin01 and admin02:,
     
     Verify that the new files are present. 
     
-### 3.1.4. Run a syntax check on the Nagios config file:
+### 4.3.4. Run a syntax check on the Nagios config file:
 
     `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
     
-### 3.1.5. Restart nagios:
+### 4.3.5. Restart nagios:
 
     `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
 
 
-## 3.2. Adding Multiple Hosts to a Cluster - Client Side Configuration
+## 4.4. Adding Multiple Hosts to a Cluster - Client Side Configuration
 
-### 3.2.1. Log in to controller of the cluster, that the new host to be monitored is a member of:
+### 4.4.1. Log in to controller of the cluster, that the new host to be monitored is a member of:
 
     `ssh <cluster>`
 
-### 3.2.2. Download and Install Checks:
+### 4.4.2. Download and Install Checks:
 
 `pdsh <command to add multiple hosts> 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'`
 
-`**********************************************************************************************************************`
-`Example: Add the two hosts: 'admin01' and 'admin02' to a cluster:`
-`**********************************************************************************************************************`
-`pdsh -w admin01,admin02 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash`
-`**********************************************************************************************************************`
-
 The client side installation is now complete.
 
-## 4. Adding Hardware Service Checks to Hosts
+## 5. Adding Hardware Service Checks to Hosts
 
 Hardware checks work the same as software checks, however they have dependencies on third party applications that obtain information about the hardware.
 For these to be run by the nagios user requies the nagios user to have its privileges elevated. This is done in a limited way as follows:
 
-## 4.1. Privilege Escalation for the Nagios User
+## 5.1. Privilege Escalation for the Nagios User
 
-### 4.1.1. Grant Permission for Nagios to run commands as sudo.
+### 5.1.1. Grant Permission for Nagios to run commands as sudo.
 
     `visudo`
 
-### 4.1.2. Add MONITORS Command List
+### 5.1.2. Add MONITORS Command List
 
 Add the following to the Command Aliases section, labelled: ## Command Aliases
 
     `Cmnd_Alias MONITOR = /opt/MegaRAID/MegaCli/MegaCli64 -ldinfo *, /usr/sbin/crm_mon -s, /usr/sbin/multipath -ll, /usr/bin/ipmitool sensor, /usr/bin/SMcli -d -v, /usr/bin/ipmitool sel elist`
 
-### 4.1.3. Grant the Nagios user sudo privileges for the MONITORS Commands
+### 5.1.3. Grant the Nagios user sudo privileges for the MONITORS Commands
 
 Append the following line to the (bottom) the file, just beneath, #includedir /etc/sudoers.d:
 
     `nagios    ALL=(ALL)       NOPASSWD: MONITOR`
 
-## 4.2. Installing ipmi-tool
+## 5.2. Installing ipmi-tool
 
 The ipmi-tool is used to query nodes for various hardware properties. Currently we use this to monitor CPU core temperature and ECC memory information.
 
-### 4.2.1. Check if ipmi-tool is installed
+### 5.2.1. Check if ipmi-tool is installed
 
 You can query the local machines yum database, to see whether the package is already installed:
 
@@ -323,7 +317,7 @@ Size        : 9.9 M
 
     As above, if already installed, the metadata of the package should show that it is a) "**Repo : installed**" and b) "From **Repo : base**. You can skip to step 4.2.4.
 
-### 4.2.2. Install ipmi-tool
+### 5.2.2. Install ipmi-tool
 
 On some machines, the epel yum repository is installed. The ipmi tool should be installed from the centos-7-base repository and NOT the epel repository.
 
@@ -333,7 +327,7 @@ If yum returns with an error and the output is: EPEL is not found, run the follo
 
     `yum -y install freeipmi`
     
-### 4.2.3. Add authentication details to freeipmi
+### 5.2.3. Add authentication details to freeipmi
     
 Modify the freeipmi config and set the username and password. 
 
@@ -350,7 +344,7 @@ Add the two lines:
     below the # password mypassword sample entry (commented out)
     
 
-### 4.2.4. Add the script to retrieve IPMI sensor output
+### 5.2.4. Add the script to retrieve IPMI sensor output
 
 This script will be run on CONTROLLER machines.
 
@@ -383,7 +377,7 @@ Paste the following:
 
 Now save and close.
 
-### 4.2.5 Verify The Script Runs Correctly
+### 5.2.5 Verify The Script Runs Correctly
 
     `./alces-ipmi-check`
 
@@ -391,7 +385,7 @@ Check that:
 1) /var/spool/nagios/ecc-check appears and contains files: <host>.ecc.out and each of these files has correct content.
 2) /var/spool/nagios/ipmi-check appears and contains files <host>.ipmi.out and each of these files has the correct content.
 
-## 4.3. Storage Checks
+## 5.3. Storage Checks
 
 Before running the Nagios check under cron, find the commands that are dependencies and ensure they run OK.
 
@@ -399,27 +393,27 @@ Exactly which storage checks to run, will depend on the type of hardware the clu
 
 ### Dell Hardware
 
-### 4.3.1. Installing MegaCli
+### 5.3.1. Installing MegaCli
 
-#### 4.3.1.1. Install MegaCli via yum:
+#### 5.3.1.1. Install MegaCli via yum:
 
     `yum install megacli`
     
 Nothing else is required. The Nagios check scripts are written to use this tool directly.
 
-## 4.4. Corosync
+## 5.4. Corosync
 
-## 4.5. Multipath
+## 5.5. Multipath
 
-## 4.6. dellMDarray
+## 5.6. dellMDarray
 
 ### HP Hardware
 
-## 4.3.1 hpssacli
+## 5.3.1 hpssacli
 
 To be added.
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 Useful information can be found from the following:
 
@@ -427,7 +421,7 @@ Useful information can be found from the following:
 /var/log/cron (To check the client side cron log to ensure that the scheduled task is being run)
 crontab -u nagios -l ; verify that the cron job is present in the nagios user's cron file
 
-### 5.1. Sending Custom Messages to NRDP Server/Nagios Server/flightcenter-nagios2
+### 6.1. Sending Custom Messages to NRDP Server/Nagios Server/flightcenter-nagios2
 
 On each client, there is a script named: send_nrdp.sh
 
@@ -454,7 +448,7 @@ This will force the Check Load service monitor in to a HARD WARNING state. Recov
 
 If the service is resumed, the status will transition immediately to HARD OK.
 
-## 5.2. Updating a Token for a live cluster
+## 6.2. Updating a Token for a live cluster
 
 Test the token before updating!
 
@@ -463,19 +457,19 @@ Test the token before updating!
 
 `./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.<CLUSTER> -s "Check Host" -S0 -o "Token change test"`
 
-### 5.2.1. Login to the controller of the cluster.
+### 6.2.1. Login to the controller of the cluster.
 
     `ssh <cluster>`
 
-### 5.2.2. Run the following command:
+### 6.2.2. Run the following command:
 
     `./scp_to_group update_tokens.sh <gender>`
 
-### 5.2.3. Run the token updater on each node:
+### 6.2.3. Run the token updater on each node:
 
     `pdsh -g <gender> '/root/update_tokens.sh <NEW TOKEN>'`
     
-### 5.2.4. Remove the token updater:
+### 6.2.4. Remove the token updater:
 
     `pdsh -g <gender> 'rm -f /root/update_tokens.sh'`
 

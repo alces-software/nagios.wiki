@@ -2,40 +2,37 @@
 
 # Contents
 
-1. Google Docs Cluster Check Matrix
-2. New Cluster Configuration
-2.1. Clone the Nagios Repository
-2.2. Create a New branch and Customse Configuration
-2.3. Issuing a New Token..
-3. Add a Cluster to Monitoring
-3.1. Create a New Host Group Object Definition
-3.2. Create a New Host Object Definition
-3.3. Update Nagios Service Main Configuration
-3.4. Install NRDS Clients on Machines to be Monitored
-4. Adding a Host to Monitoring.
-4.1. Adding a Host to Monitoring - Server Side Configuration
-4.2. Adding a Host to Monitoring - Client Side Configuration
-5. Adding Service Checks to Hosts
-5.1. Adding Service Checks to Hosts - Server Side Configuration
-5.2. Adding Service Checks to Hosts - Client Side Configuration
-6. Adding Hardware Service Checks to Hosts
-7. Troubleshooting
-
+1. Google Docs Cluster Check Matrix  
+2. New Cluster Configuration  
+2.1. Clone the Nagios Repository  
+2.2. Create a New branch and Customse Configuration  
+2.3. Issuing a New Token  
+3. Add a Cluster to Monitoring  
+3.1. Create a New Host Group Object Definition  
+3.2. Create a New Host Object Definition  
+3.3. Update Nagios Service Main Configuration  
+3.4. Install NRDS Clients on Machines to be Monitored  
+4. Adding a Host to Monitoring  
+4.1. Adding a Host to Monitoring - Server Side Configuration  
+4.2. Adding a Host to Monitoring - Client Side Configuration     
+4. Adding Hardware Service Checks to Hosts  
+5. Troubleshooting  
+  
 Notes:
-
+  
 text enclosed in angular brackets, refers to parameters that are specific to the use case. e.g. Where <cluster> appears in this document, replace with a cluster name of interest, e.g.laplace or hamilton.
-
+  
 My text editor in this document has been vi (which really opens vim on most modern systems). Feel free to use your own text editor of choice. No internal vi commands are used in this document. It is purely used to make the document available for editing!
+  
+## 2 New Cluster Configuration  
+  
+### 2.1. Issuing a new Token  
+  
+On the Nagios Server, open the NRDP server configuration file:  
 
-## 2 New Cluster Configuration
-
-### 2.1. Issuing a new Token
-
-On the Nagios Server, open the NRDP server configuration file:
-
-    `vi /usr/local/nrdp/server.config.inc.php`
-    
-In add a new token to the authorized_tokens array. Make sure the previous token has is enclosed by "" (double quotes) and has a , (comma) delimiting tokens. Make sure there is no , (comma) after the double quote closing <NEW TOKEN>
+    `vi /usr/local/nrdp/server.config.inc.php`  
+  
+In add a new token to the authorized_tokens array. Make sure the previous token has is enclosed by "" (double quotes) and has a , (comma) delimiting tokens. Make sure there is no , (comma) after the double quote closing <NEW TOKEN>.  
 
 `$cfg['authorized_tokens'] = array(`
     `//"mysecrettoken",  // <-- not a good token`
@@ -44,71 +41,71 @@ In add a new token to the authorized_tokens array. Make sure the previous token 
     `"<TOKEN 2>",`
     `"<NEW TOKEN>"`
 `);`
+  
+### 2.2. Clone the Nagios Repository  
+  
+Each cluster's configuration files are maintained in a dedicated branch of the nagios repository.   
+  
+     `git clone <url>`  
 
-### 2.2. Clone the Nagios Repository
-
-Each cluster's configuration files are maintained in a dedicated branch of the nagios repository. 
-
-     `git clone <url>`
-
-### 2.3. Create a new branch.
-
-    `cd nagios`
-    `git checkout -b <cluster>`
+### 2.3. Create a new branch  
+  
+    `cd nagios`  
+    `git checkout -b <cluster>`  
     
-### 2.4. Update Monitoring Configuration for each Cluster Profile.
-
+### 2.4. Update Monitoring Configuration for each Cluster Profile.  
+  
 First, ensure that the nrds.cfg file in each profile is updated with the new token that was added in section 0.1 above.
+  
+This monitoring configurations depend on which checks are required on each machine. The directory nrds/client-configs contains a set of directories, that each refer to a type of configuration profile.  
+enter this directory and customise it's containing nrds.cfg file to apply the necessary checks for the new cluster.  
+  
+The information on which checks should be present should be obtained from the google spreadsheet "Nagios Check Matrix for Clusters".  
+  
+     `./update_token.sh <NEW TOKEN>`  
+  
+The nrds.cfg file will now contain the new token.  
 
-This monitoring configurations depend on which checks are required on each machine. The directory nrds/client-configs contains a set of directories, that each refer to a type of configuration profile.
-enter this directory and customise it's containing nrds.cfg file to apply the necessary checks for the new cluster.
+`2.5. Update the new branch`  
 
-The information on which checks should be present should be obtained from the google spreadsheet "Nagios Check Matrix for Clusters".
-
-     `./update_token.sh <NEW TOKEN>`
-
-The nrds.cfg file will now contain the new token.
-
-`2.5. Update the new branch`
-
-    # git add *
-    # git commit -m "First configuration for <cluster>"
-    # git push origin <cluster>
+    # git add *  
+    # git commit -m "First configuration for <cluster>"  
+    # git push origin <cluster>  
     
-The configurations are now in place for the new cluster. 
+The configurations are now in place for the new cluster.   
 
+  
+## 2. Add a Cluster to Monitoring  
 
-## 2. Add a Cluster to Monitoring
+In this section, a new 'Host Group' is created and assigned a Controller as its initial host member.   
 
-In this section, a new 'Host Group' is created and assigned a Controller as its initial host member. 
+## 2.1. Create a New Host Group Object Definition  
 
-## 2.1. Create a New Host Group Object Definition
+Host Group objects are used to represent clusters in Nagios.  
 
-Host Group objects are used to represent clusters in Nagios.
+### 2.1.1. Log in as root, to flightcenter-nagios2  
 
-### 2.1.1. Log in as root, to flightcenter-nagios2
+### 2.1.2 Create a directory to store the object definitions specific to a cluster.  
 
-### 2.1.2 Create a directory to store the object definitions specific to a cluster.
+    `mkdir /usr/local/nagios/etc/objects/<cluster>`  
 
-    `mkdir /usr/local/nagios/etc/objects/<cluster>`
+### 2.1.3. Set the ownership of the directory:  
 
-### 2.1.3. Set the ownership of the directory:
+    `chown -R nagios:nagios /usr/local/nagios/etc/objects/<cluster>`  
 
-    `chown -R nagios:nagios /usr/local/nagios/etc/objects/<cluster>`
+### 2.1.4. Create a new config file that contains the hostgroup file.  
 
-### 2.1.4. Create a new config file that contains the hostgroup file.
+You will copy a template for a hostgroup file:  
 
-You will copy a template for a hostgroup file:
-
-    `cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg`
+    `cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg`  
     
-### 2.1.5. Replace the CLUSTER placeholders in the new file with suitable values:
+### 2.1.5. Replace the CLUSTER placeholders in the new file with suitable values:  
 
-    `sed -i 's/CLUSTER/<cluster>/g' <cluster>-hostgroup.cfg`
+    `sed -i 's/CLUSTER/<cluster>/g' <cluster>-hostgroup.cfg`  
     
-Example: Replace placeholders in a new Cluster's hostgroup object definition file with the cluster's details:
+Example: Replace placeholders in a new Cluster's hostgroup object definition file with the cluster's details:  
 
-## 2.2. Create a Host Object Definition for the Controller
+## 2.2. Create a Host Object Definition for the Controller  
 
 The controller will be the initial member of the host group.
 

@@ -33,14 +33,14 @@ On the Nagios Server, open the NRDP server configuration file:
     `vi /usr/local/nrdp/server.config.inc.php`  
   
 In add a new token to the authorized_tokens array. Make sure the previous token has is enclosed by "" (double quotes) and has a , (comma) delimiting tokens. Make sure there is no , (comma) after the double quote closing <NEW TOKEN>.  
-
-`$cfg['authorized_tokens'] = array(`
-    `//"mysecrettoken",  // <-- not a good token`
-    `//"90dfs7jwn3",   // <-- a better token (don't use this exact one, make your own)`
-    `"<TOKEN 1>",`
-    `"<TOKEN 2>",`
-    `"<NEW TOKEN>"`
-`);`
+  
+`$cfg['authorized_tokens'] = array(`  
+    `//"mysecrettoken",  // <-- not a good token`  
+    `//"90dfs7jwn3",   // <-- a better token (don't use this exact one, make your own)`  
+    `"<TOKEN 1>",`  
+    `"<TOKEN 2>",`  
+    `"<NEW TOKEN>"`  
+`);`  
   
 ### 2.2. Clone the Nagios Repository  
   

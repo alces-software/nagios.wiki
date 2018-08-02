@@ -155,11 +155,11 @@ The next stage is to install the NRDP client on to the controller, so that passi
 
 ### 3.4.1. SSH to the controller of the cluster that will be monitored by flightcenter-nagios2.
 
-    `ssh <cluster>`
+    ssh <cluster>
     
 ### 3.4.1. Download NRDP Client Installation files:
 
-    `curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash`
+    curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash
     
 Installation of the Client side checks is now complete. Pay attention over the next few minutes to the Nagios Web UI/Slack for updated messages.
 

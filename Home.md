@@ -15,7 +15,7 @@
 4. Adding a Host to Monitoring  
 4.1. Adding a Host to Monitoring - Server Side Configuration  
 4.2. Adding a Host to Monitoring - Client Side Configuration     
-4. Adding Hardware Service Checks to Hosts  
+5. Adding Hardware Service Checks to Hosts  
 6. Adding a Service Check to a Host
 7. Troubleshooting  
   
@@ -412,6 +412,78 @@ Nothing else is required. The Nagios check scripts are written to use this tool 
 ## 5.3.1 hpssacli
 
 To be added.
+
+## 6. Adding a Service Check to a Host
+
+_Efforts are underway to automate most of the steps below, until this is availble here are the manual steps_
+
+### 6. Adding a Service Check to a Host - Client Side Configuration
+
+Log in to flightcenter-nagios2
+
+Open the file containing the object definition for the host you wish to add a service to:
+
+    vim /usr/local/nagios/etc/objects/<cluster>/hosts/<host to add a check to>.cfg
+
+Add the following to the file:
+
+_Remember: the string used for the service_description corresponds to the string enclosed in square brackets for the command entry in the client's nrds.cfg. If these strings do not match,then when passive data arrives at the NRDP server, Nagios will not be apply this data to any objects, and a false positive alert will be triggered._
+
+    define service {
+        use                     passive_service
+        host_name               <hostname>
+        service_description     Check <Name of check>
+    }
+
+For example:
+
+    define service {
+        use                     passive_service
+        host_name               node777.pri.csf3
+        service_description     check_ismounted
+    }
+
+Run a check on the Nagios configuration that has just been updated:
+
+    /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
+
+Restart Nagios
+
+   systemctl restart nagios
+   
+### 6. Adding a Service Check to a Host - Client Side Configuration
+
+Ensure that you the git branch you are "in" is the branch for the cluster with the member you wish to add a service check for.
+
+    git checkout -b <cluster>
+
+Open the nrds.cfg for the monitoring configuration profile this host should be a member of
+
+    vim nrds/client-configs/<profile>/nrds.cfg
+
+Add the check to the list of Check commands in the config file:
+
+    command[Check <name>]=/usr/local/nagios/libexec/check_<name> [arguments] 
+
+Add to git
+
+    git add *
+    git commit -m "Added check <Check name> to <profile>"
+    git push origin <cluster>
+
+Login to the machine you wish to add the check to. 
+
+    ssh <cluster>
+    ssh <machine>
+
+Update the NRDS config on the machine:
+
+    cd /usr/local/nrdp/clients/nrds
+    curl -O https://raw.githubusercontent.com/alces-software/nagios/master/nrds/client-configs/masters/nrds.cfg
+
+Download the plugin from the masters branch:
+
+    curl -O https://raw.githubusercontent.com/alces-software/nagios/master/nagios-plugins/<Check name>
 
 ## 7. Troubleshooting
 

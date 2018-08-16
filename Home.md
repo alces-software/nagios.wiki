@@ -417,7 +417,7 @@ To be added.
 
 ## 6. Adding a Service Check to a Host
 
-_Efforts are underway to automate most of the steps below, until this is availble here are the manual steps_
+_Efforts are underway to automate most of the steps below, until this is available, the manual steps are given as follows_
 
 ### 6. Adding a Service Check to a Host - Client Side Configuration
 

@@ -413,7 +413,7 @@ Nothing else is required. The Nagios check scripts are written to use this tool 
 
 To be added.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 Useful information can be found from the following:
 
@@ -421,7 +421,7 @@ Useful information can be found from the following:
 /var/log/cron (To check the client side cron log to ensure that the scheduled task is being run)
 crontab -u nagios -l ; verify that the cron job is present in the nagios user's cron file
 
-### 6.1. Sending Custom Messages to NRDP Server/Nagios Server/flightcenter-nagios2
+### 7.1. Sending Custom Messages to NRDP Server/Nagios Server/flightcenter-nagios2
 
 On each client, there is a script named: send_nrdp.sh
 
@@ -448,7 +448,7 @@ This will force the Check Load service monitor in to a HARD WARNING state. Recov
 
 If the service is resumed, the status will transition immediately to HARD OK.
 
-## 6.2. Updating a Token for a live cluster
+## 7.2. Updating a Token for a live cluster
 
 Test the token before updating!
 
@@ -457,19 +457,19 @@ Test the token before updating!
 
 `./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.<CLUSTER> -s "Check Host" -S0 -o "Token change test"`
 
-### 6.2.1. Login to the controller of the cluster.
+### 7.2.1. Login to the controller of the cluster.
 
     `ssh <cluster>`
 
-### 6.2.2. Run the following command:
+### 7.2.2. Run the following command:
 
     `./scp_to_group update_tokens.sh <gender>`
 
-### 6.2.3. Run the token updater on each node:
+### 7.2.3. Run the token updater on each node:
 
     `pdsh -g <gender> '/root/update_tokens.sh <NEW TOKEN>'`
     
-### 6.2.4. Remove the token updater:
+### 7.2.4. Remove the token updater:
 
     `pdsh -g <gender> 'rm -f /root/update_tokens.sh'`
 

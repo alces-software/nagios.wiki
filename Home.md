@@ -18,7 +18,7 @@
 5. [Adding Hardware Service Checks to Hosts](https://github.com/alces-software/nagios/wiki#5-adding-hardware-service-checks-to-hosts)
     1. Adding Hardware Service Checks to Hosts - Server Side Configuration
     1. Adding Hardware Service Checks to Hosts - Client Side Configuration
-6. [Adding a Service Check to a Host]((https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host))
+6. [Adding a Service Check to a Host](https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host)
 7. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
   
 Notes:

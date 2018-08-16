@@ -247,10 +247,10 @@ Two nodes to be added: admin01 and admin02:,
 
     ./sv_add-hosts-to-hostgroup.sh <name of file> <cluster>
     
-    The existence of the config files which contain host definitions for these hosts can be verified by navigating to:
+The existence of the config files which contain host definitions for these hosts can be verified by navigating to:
     
-    # cd /usr/local/nagios/etc/objects/<cluster>/hosts
-    # ls -l
+    cd /usr/local/nagios/etc/objects/<cluster>/hosts
+    ls -l
     
     Verify that the new files are present. 
     

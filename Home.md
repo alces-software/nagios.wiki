@@ -30,28 +30,28 @@ My text editor in this document has been vi (which really opens vim on most mode
   
 On the Nagios Server, open the NRDP server configuration file:  
 
-    `vi /usr/local/nrdp/server.config.inc.php`  
+    vi /usr/local/nrdp/server.config.inc.php
   
 In add a new token to the authorized_tokens array. Make sure the previous token has is enclosed by "" (double quotes) and has a , (comma) delimiting tokens. Make sure there is no , (comma) after the double quote closing <NEW TOKEN>.  
   
-`$cfg['authorized_tokens'] = array(`  
-    `//"mysecrettoken",  // <-- not a good token`  
-    `//"90dfs7jwn3",   // <-- a better token (don't use this exact one, make your own)`  
-    `"<TOKEN 1>",`  
-    `"<TOKEN 2>",`  
-    `"<NEW TOKEN>"`  
-`);`  
+    $cfg['authorized_tokens'] = array(
+        //"mysecrettoken",  // <-- not a good token
+        //"90dfs7jwn3",   // <-- a better token (don't use this exact one, make your own) 
+        "<TOKEN 1>",
+        "<TOKEN 2>",
+        "<NEW TOKEN>"
+    `); 
   
 ### 2.2. Clone the Nagios Repository  
   
 Each cluster's configuration files are maintained in a dedicated branch of the nagios repository.   
   
-     `git clone <url>`  
+     git clone <url>  
 
 ### 2.3. Create a new branch  
   
-    `cd nagios`  
-    `git checkout -b <cluster>`  
+    cd nagios
+    git checkout -b <cluster> 
     
 ### 2.4. Update Monitoring Configuration for each Cluster Profile.  
   
@@ -62,11 +62,11 @@ enter this directory and customise it's containing nrds.cfg file to apply the ne
   
 The information on which checks should be present should be obtained from the google spreadsheet "Nagios Check Matrix for Clusters".  
   
-     `./update_token.sh <NEW TOKEN>`  
+     ./update_token.sh <NEW TOKEN>
   
 The nrds.cfg file will now contain the new token.  
 
-`2.5. Update the new branch`  
+2.5. Update the new branch
 
     # git add *  
     # git commit -m "First configuration for <cluster>"  
@@ -87,21 +87,21 @@ Host Group objects are used to represent clusters in Nagios.
 
 ### 3.1.2 Create a directory to store the object definitions specific to a cluster.  
 
-    `mkdir /usr/local/nagios/etc/objects/<cluster>`  
+    mkdir /usr/local/nagios/etc/objects/<cluster>  
 
 ### 3.1.3. Set the ownership of the directory:  
 
-    `chown -R nagios:nagios /usr/local/nagios/etc/objects/<cluster>`  
+    chown -R nagios:nagios /usr/local/nagios/etc/objects/<cluster>
 
 ### 3.1.4. Create a new config file that contains the hostgroup file.  
 
 You will copy a template for a hostgroup file:  
 
-    `cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg`  
+    cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg 
     
 ### 3.1.5. Replace the CLUSTER placeholders in the new file with suitable values:  
 
-    `sed -i 's/CLUSTER/<cluster>/g' <cluster>-hostgroup.cfg`  
+    sed -i 's/CLUSTER/<cluster>/g' <cluster>-hostgroup.cfg
     
 Example: Replace placeholders in a new Cluster's hostgroup object definition file with the cluster's details:  
 
@@ -111,36 +111,36 @@ The controller will be the initial member of the host group.
 
 ### 3.2.1. Create a directory to store the host object definitions:
 
-`    mkdir /usr/local/nagios/etc/objects/<cluster>/hosts`
-    `cd /usr/local/nagios/etc/objects/<cluster>/hosts`
+    mkdir /usr/local/nagios/etc/objects/<cluster>/hosts
+    cd /usr/local/nagios/etc/objects/<cluster>/hosts
     
 ### 3.2.2 Copy the generic-cluster's controller host definition file:
 
-     `cp /usr/local/nagios/etc/objects/generic-cluster/hosts/controller.pri.CLUSTER.cfg /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>`
+     cp /usr/local/nagios/etc/objects/generic-cluster/hosts/controller.pri.CLUSTER.cfg /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>
 
 ### 3.2.3. Replace the placeholders for the new controller object's details:
     
-    `sed -i 's/CLUSTER/<cluster>/g' /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>`
+    sed -i 's/CLUSTER/<cluster>/g' /usr/local/nagios/etc/objects/<cluster>/hosts/controller.pri.<cluster>
 
 ## 3.3. Update Nagios Service Configuration
 
 ### 3.3.1. Open the main Nagios config file:
 
-    `vi /usr/local/nagios/etc/nagios.cfg`
+    vi /usr/local/nagios/etc/nagios.cfg
 
 ### 3.3.2. Insert the following lines to the config file, beneath the text: # Alces Object Definitions
 
-    `cfg_dir=/usr/local/nagios/etc/objects/<cluster>`
+    cfg_dir=/usr/local/nagios/etc/objects/<cluster>
 
 ### 3.3.3. Run a sanity check on the syntax and structure of the updated configuration:
 
-     `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
+     /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
 
 The new object definitions should be found and no errors should be present. Correct any that arise before attempting to restart Nagios.
 
 ### 3.3.5. Restart Nagios:
 
-    `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
+    systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log
 
 Note: && tail -f /usr/local/nagios/var/nagios.login is OPTIONAL and is useful to check the Nagios log file to verify processing.
 
@@ -173,20 +173,20 @@ Preconditions:
 
 ### 4.1.1. Log in to flightcenter-nagios2 as root and change directory to the Nagios Objects directory:
 
-    `ssh root@nagios2`
-    `cd /usr/local/nagios/etc/objects`
+    ssh root@nagios2
+    cd /usr/local/nagios/etc/objects
 
 ### 4.1.2. Run the following command:
 
-    `./sv_add-host-to-hostgroup.sh <short hostname>.pri.<cluster>`
+    ./sv_add-host-to-hostgroup.sh <short hostname>.pri.<cluster>
     
 ### 4.1.3. Run a sanity check on the Nagios Configuration to ensure the syntax and structure is valid:
 
-    `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
+    /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
     
 ### 4.1.3. Restart the Nagios Service:
 
-    `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
+    systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log
     
 Login to the Nagios UI on https://flightcenter-nagios2.alces-flight.com/nagios and confirm that the new host is visible under the 'Host Groups' section on the navigation menu.
     
@@ -196,17 +196,17 @@ You will then be able to see the new Host in the UI, under the list of hosts, wi
 
 ### 4.2.1. Log in to controller of the cluster, that the new host to be monitored is a member of:
 
-    `ssh <cluster>`
+    ssh <cluster>
 
 ### 4.2.2. Run the following command:
 
 pdsh -w <short hostname of the target host> 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'
 
-`**********************************************************************************************************************`
+**********************************************************************************************************************
 `Example: Remotely executing the install script on a cluster member (the slurmaster) via the controller.`
-`**********************************************************************************************************************`
-`[root@controller [nextgen2] ~]# pdsh -w infra02 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'`
-`**********************************************************************************************************************`
+`**********************************************************************************************************************
+[root@controller [nextgen2] ~]# pdsh -w infra02 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'`
+`**********************************************************************************************************************
 
 ## 4.3. Adding Multiple Hosts to a Cluster - Server Side Configuration
 
@@ -214,36 +214,36 @@ pdsh -w <short hostname of the target host> 'curl https://raw.githubusercontent.
 
 Log in to the controller of the cluster to be monitored and run:
 
-    `nodeattr -n <gender>`
+    nodeattr -n <gender>
     
 Example: Obtaining a list of nodes and adding two nodes at once to Nagios Server Configuration
 
-`[root@controller [nextgen2] ~]# nodeattr -n all`
-`admin01`
-`admin02`
-`infra01`
-`infra02`
-`login1`
-`login2`
-`master1`
-`node01`
-`.`
-`.`
-`.`
+[root@controller [nextgen2] ~]# nodeattr -n all
+admin01
+admin02
+infra01
+infra02
+login1
+login2
+master1
+node01
+.
+.
+.
 
 Two nodes to be added: admin01 and admin02:, 
 
 ### 4.3.2. Copy the names of the nodes to be added to a new file on the Nagios Server:
 
-`    cd /usr/local/nagios/etc/objects`
+    cd /usr/local/nagios/etc/objects
     
-    `vi newhosts.txt`
+    vi newhosts.txt
     
     Paste the nodes in to the newhosts.txt file, then save and close the file.
     
 ### 4.3.3. Run the following script:
 
-    `./sv_add-hosts-to-hostgroup.sh <name of file> <cluster>`
+    ./sv_add-hosts-to-hostgroup.sh <name of file> <cluster>
     
     The existence of the config files which contain host definitions for these hosts can be verified by navigating to:
     
@@ -254,22 +254,22 @@ Two nodes to be added: admin01 and admin02:,
     
 ### 4.3.4. Run a syntax check on the Nagios config file:
 
-    `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
+    /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
     
 ### 4.3.5. Restart nagios:
 
-    `systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log`
+    systemctl restart nagios && tail -f /usr/local/nagios/var/nagios.log
 
 
 ## 4.4. Adding Multiple Hosts to a Cluster - Client Side Configuration
 
 ### 4.4.1. Log in to controller of the cluster, that the new host to be monitored is a member of:
 
-    `ssh <cluster>`
+    ssh <cluster>
 
 ### 4.4.2. Download and Install Checks:
 
-`pdsh <command to add multiple hosts> 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'`
+pdsh <command to add multiple hosts> 'curl https://raw.githubusercontent.com/alces-software/nagios/master/cl_installnrds.sh | /bin/bash'
 
 The client side installation is now complete.
 
@@ -282,19 +282,19 @@ For these to be run by the nagios user requies the nagios user to have its privi
 
 ### 5.1.1. Grant Permission for Nagios to run commands as sudo.
 
-    `visudo`
+    visudo
 
 ### 5.1.2. Add MONITORS Command List
 
 Add the following to the Command Aliases section, labelled: ## Command Aliases
 
-    `Cmnd_Alias MONITOR = /opt/MegaRAID/MegaCli/MegaCli64 -ldinfo *, /usr/sbin/crm_mon -s, /usr/sbin/multipath -ll, /usr/bin/ipmitool sensor, /usr/bin/SMcli -d -v, /usr/bin/ipmitool sel elist`
+    Cmnd_Alias MONITOR = /opt/MegaRAID/MegaCli/MegaCli64 -ldinfo *, /usr/sbin/crm_mon -s, /usr/sbin/multipath -ll, /usr/bin/ipmitool sensor, /usr/bin/SMcli -d -v, /usr/bin/ipmitool sel elist
 
 ### 5.1.3. Grant the Nagios user sudo privileges for the MONITORS Commands
 
 Append the following line to the (bottom) the file, just beneath, #includedir /etc/sudoers.d:
 
-    `nagios    ALL=(ALL)       NOPASSWD: MONITOR`
+    nagios    ALL=(ALL)       NOPASSWD: MONITOR
 
 ## 5.2. Installing ipmi-tool
 
@@ -304,7 +304,7 @@ The ipmi-tool is used to query nodes for various hardware properties. Currently 
 
 You can query the local machines yum database, to see whether the package is already installed:
 
-    `yum info freeipmi`
+    yum info freeipmi
     
 Installed Packages
 Name        : freeipmi
@@ -321,27 +321,27 @@ Size        : 9.9 M
 
 On some machines, the epel yum repository is installed. The ipmi tool should be installed from the centos-7-base repository and NOT the epel repository.
 
-    `yum --disablerepo epel install freeipmi`
+    yum --disablerepo epel install freeipmi
 
 If yum returns with an error and the output is: EPEL is not found, run the following:
 
-    `yum -y install freeipmi`
+    yum -y install freeipmi
     
 ### 5.2.3. Add authentication details to freeipmi
     
 Modify the freeipmi config and set the username and password. 
 
-    `vi /etc/freeipmi/freeipmi.conf`
+    vi /etc/freeipmi/freeipmi.conf
     
 Add the two lines:
 
-    `username admin`
+    username admin
     
-    below the # username myusername sample entry (commented out)
+below the # username myusername sample entry (commented out)
     
-    `password <password>`
+    password <password>
     
-    below the # password mypassword sample entry (commented out)
+below the # password mypassword sample entry (commented out)
     
 
 ### 5.2.4. Add the script to retrieve IPMI sensor output
@@ -350,36 +350,35 @@ This script will be run on CONTROLLER machines.
 
 Place the script named: alces-ipmi-check into the /etc/cron.hourly. This script runs with root permissions. The directories it creates are owned by nagios, however the files that are written to them via the ipmi tools (sensors and sel), are owned by root. Nagios does have read permissions, so this should pose no problems in terms of accessing the data for passive checks.
 
-    `cd /etc/cron.hourly`
+    cd /etc/cron.hourly
 
-    `vi alces-ipmi-check`
+    vi alces-ipmi-check
 
 Paste the following:
 
-`#!/bin/bash`
-`# script to retrieve IPMI sensors output`
+    #!/bin/bash
+    # script to retrieve IPMI sensors output
 
-`export PATH=/opt/metalware/opt/pdsh/bin:/opt/metalware/opt/genders/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin`
+    export PATH=/opt/metalware/opt/pdsh/bin:/opt/metalware/opt/genders/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:  /usr/bin:/root/bin
 
-`[[ ! -x /opt/metalware/opt/genders/bin/nodeattr ]] && exit 0`
-`[[ ! -d /var/spool/nagios/ipmi-check ]] && mkdir -p /var/spool/nagios/ipmi-check && chown -R nagios /var/spool/nagios/ipmi-check`
-`[[ ! -d /var/spool/nagios/ecc-check ]] && mkdir -p /var/spool/nagios/ecc-check && chown -R nagios /var/spool/nagios/ecc-check`
+    [[ ! -x /opt/metalware/opt/genders/bin/nodeattr ]] && exit 0
+    [[ ! -d /var/spool/nagios/ipmi-check ]] && mkdir -p /var/spool/nagios/ipmi-check && chown -R nagios /var/spool/nagios/ipmi-check
+    [[ ! -d /var/spool/nagios/ecc-check ]] && mkdir -p /var/spool/nagios/ecc-check && chown -R nagios /var/spool/nagios/ecc-check
 
-`. /etc/profile`
+    . /etc/profile
 
-`for node in `nodeattr -s compute` `nodeattr -s storage` master1 master2`
-`do`
-   `ipmi-sensors -f -D LAN_2_0 -h $node.bmc > /dev/null 2>&1`
-   `ipmi-sensors -D LAN_2_0 -h $node.bmc > /var/spool/nagios/ipmi-check/$node.ipmi.out 2>&1`
-   `ipmi-sel -D LAN_2_0 -h $node.bmc 2> /dev/null > /var/spool/nagios/ecc-check/$node.ecc.out 2>&1`
-
-`done`
+    for node in `nodeattr -s compute` `nodeattr -s storage` master1 master2`
+    do
+       ipmi-sensors -f -D LAN_2_0 -h $node.bmc > /dev/null 2>&1
+       ipmi-sensors -D LAN_2_0 -h $node.bmc > /var/spool/nagios/ipmi-check/$node.ipmi.out 2>&1
+       `ipmi-sel -D LAN_2_0 -h $node.bmc 2> /dev/null > /var/spool/nagios/ecc-check/$node.ecc.out 2>&1
+    done
 
 Now save and close.
 
 ### 5.2.5 Verify The Script Runs Correctly
 
-    `./alces-ipmi-check`
+    ./alces-ipmi-check
 
 Check that: 
 1) /var/spool/nagios/ecc-check appears and contains files: <host>.ecc.out and each of these files has correct content.
@@ -397,7 +396,7 @@ Exactly which storage checks to run, will depend on the type of hardware the clu
 
 #### 5.3.1.1. Install MegaCli via yum:
 
-    `yum install megacli`
+    yum install megacli
     
 Nothing else is required. The Nagios check scripts are written to use this tool directly.
 
@@ -442,7 +441,7 @@ Options:
         -S    State
         -o     output
 
-`./send_nrdp.sh -u https://10.78.0.31/nrdp -t <TOKEN> -H controller.pri.csf3 -s "<SERVICE DESCRIPTION>" -S1 -o "Test!"`
+    ./send_nrdp.sh -u https://10.78.0.31/nrdp -t <TOKEN> -H controller.pri.csf3 -s "<SERVICE DESCRIPTION>" -S1 -o "Test!"
 
 This will force the Check Load service monitor in to a HARD WARNING state. Recovery (OK), will lead it back in to a HARD OK state.
 
@@ -452,7 +451,7 @@ If the service is resumed, the status will transition immediately to HARD OK.
 
 Test the token before updating!
 
-`./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.nextgen2 -s "<SERVICE DESCRIPTION>" -S0 -o "Token change test"`
+    ./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.nextgen2 -s "<SERVICE DESCRIPTION>" -S0 -o "Token change test"
 
 
 `./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.<CLUSTER> -s "Check Host" -S0 -o "Token change test"`

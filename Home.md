@@ -16,7 +16,8 @@
 4.1. Adding a Host to Monitoring - Server Side Configuration  
 4.2. Adding a Host to Monitoring - Client Side Configuration     
 4. Adding Hardware Service Checks to Hosts  
-5. Troubleshooting  
+6. Adding a Service Check to a Host
+7. Troubleshooting  
   
 Notes:
   

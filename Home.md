@@ -3,23 +3,23 @@
 # Contents
 
 1. Google Docs Cluster Check Matrix  
-2. New Cluster Configuration  
+2. [New Cluster Configuration](https://github.com/alces-software/nagios/wiki#2-new-cluster-configuration)  
     1. Clone the Nagios Repository  
     2. Create a New branch and Customse Configuration  
     3. Issuing a New Token  
-3. Add a Cluster to Monitoring  
+3. [Add a Cluster to Monitoring](https://github.com/alces-software/nagios/wiki#3-add-a-cluster-to-monitoring)
     1. Create a New Host Group Object Definition  
     2. Create a New Host Object Definition  
     3. Update Nagios Service Main Configuration  
     4. Install NRDS Clients on Machines to be Monitored  
-4. Adding a Host to Monitoring  
+4. [Adding a Host to Monitoring](https://github.com/alces-software/nagios/wiki#4-adding-a-host-to-monitoring)  
     1. Adding a Host to Monitoring - Server Side Configuration  
     2. Adding a Host to Monitoring - Client Side Configuration     
-5. Adding Hardware Service Checks to Hosts
+5. [Adding Hardware Service Checks to Hosts](https://github.com/alces-software/nagios/wiki#5-adding-hardware-service-checks-to-hosts)
     1. Adding Hardware Service Checks to Hosts - Server Side Configuration
     1. Adding Hardware Service Checks to Hosts - Client Side Configuration
-6. Adding a Service Check to a Host
-7. Troubleshooting  
+6. [Adding a Service Check to a Host]((https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host))
+7. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
   
 Notes:
   

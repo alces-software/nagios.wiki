@@ -99,7 +99,7 @@ Host Group objects are used to represent clusters in Nagios.
 
 You will copy a template for a hostgroup file:  
 
-    cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cl`uster>-hostgroup.cfg 
+    cp /usr/local/nagios/etc/objects/generic-cluster/CLUSTER-hostgroup.cfg /usr/local/nagios/etc/objects/<cluster>/<cluster>-hostgroup.cfg 
     
 ### 3.1.5. Replace the CLUSTER placeholders in the new file with suitable values:  
 

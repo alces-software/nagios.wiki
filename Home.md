@@ -431,17 +431,17 @@ Add the following to the file:
 _Remember: the string used for the service_description corresponds to the string enclosed in square brackets for the command entry in the client's nrds.cfg. If these strings do not match,then when passive data arrives at the NRDP server, Nagios will not be apply this data to any objects, and a false positive alert will be triggered._
 
     define service {
-        use                     passive_service
-        host_name               <hostname>
-        service_description     Check <Name of check>
+            use                     passive_service
+            host_name               <hostname>
+            service_description     Check <Name of check>
     }
 
 For example:
 
     define service {
-        use                     passive_service
-        host_name               node777.pri.csf3
-        service_description     check_ismounted
+            use                     passive_service
+            host_name               node777.pri.csf3
+            service_description     check_ismounted
     }
 
 Run a check on the Nagios configuration that has just been updated:

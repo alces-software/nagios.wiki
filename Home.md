@@ -16,7 +16,6 @@
     1. Adding a Host to Monitoring - Server Side Configuration  
     2. Adding a Host to Monitoring - Client Side Configuration     
 5. [Adding Hardware Service Checks to Hosts](https://github.com/alces-software/nagios/wiki#5-adding-hardware-service-checks-to-hosts)
-
 6. [Adding a Service Check to a Host](https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host)
     1. Adding Service Checks to Hosts - Server Side Configuration
     1. Adding Service Checks to Hosts - Client Side Configuration
@@ -24,9 +23,8 @@
   
 Notes:
   
-text enclosed in angular brackets, refers to parameters that are specific to the use case. e.g. Where <cluster> appears in this document, replace with a cluster name of interest, e.g.laplace or hamilton.
-  
-My text editor in this document has been vi (which really opens vim on most modern systems). Feel free to use your own text editor of choice. No internal vi commands are used in this document. It is purely used to make the document available for editing!
+_text enclosed in angular brackets, refers to parameters that are specific to the use case. e.g. Where <cluster> appears in this document, replace with a cluster name of interest, e.g. laplace or hamilton._
+
   
 ## 2 New Cluster Configuration  
   

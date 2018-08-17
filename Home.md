@@ -19,8 +19,10 @@
 6. [Adding a Service Check to a Host](https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host)
     1. Adding Service Checks to Hosts - Server Side Configuration
     1. Adding Service Checks to Hosts - Client Side Configuration
+7. Other dependencies
+    1. Check Dirvish
 7. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
-  
+
 Notes:
   
 _text enclosed in angular brackets, refers to parameters that are specific to the use case. e.g. Where <cluster> appears in this document, replace with a cluster name of interest, e.g. laplace or hamilton._
@@ -485,6 +487,16 @@ Update the NRDS config on the machine:
 Download the plugin from the masters branch:
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios/master/nagios-plugins/<Check name>
+
+## Other Dependencies
+
+### Check Dirvish
+
+The dependencies for this check are:
+
+* /etc/cron.d/dirvish - A cron task which launches the cron job
+* /etc/dirvish/dirvish-cronjob - The cronjob that is run
+* /var/spool/nagios - The directory containing the dirvish.out file that is checked
 
 ## 7. Troubleshooting
 

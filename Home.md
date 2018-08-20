@@ -541,20 +541,28 @@ Test the token before updating!
     ./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.nextgen2 -s "<SERVICE DESCRIPTION>" -S0 -o "Token change test"
 
 
-`./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.<CLUSTER> -s "Check Host" -S0 -o "Token change test"`
+./send_nrdp.sh -u https://10.78.0.31/nrdp -t <NEW TOKEN> -H controller.pri.<CLUSTER> -s "Check Host" -S0 -o "Token change test"
 
 ### 7.2.1. Login to the controller of the cluster.
 
-    `ssh <cluster>`
+    ssh <cluster>
 
 ### 7.2.2. Run the following command:
 
-    `./scp_to_group update_tokens.sh <gender>`
+    ./scp_to_group update_tokens.sh <gender>
 
 ### 7.2.3. Run the token updater on each node:
 
-    `pdsh -g <gender> '/root/update_tokens.sh <NEW TOKEN>'`
+    pdsh -g <gender> '/root/update_tokens.sh <NEW TOKEN>'
     
 ### 7.2.4. Remove the token updater:
 
-    `pdsh -g <gender> 'rm -f /root/update_tokens.sh'`
+    pdsh -g <gender> 'rm -f /root/update_tokens.sh'
+
+# 7.4 Message: Peer;s certificate issuer has been marked as not trusted by the user. 
+
+Run
+ 
+    export HTTPS_PROXY=http://10.78.0.10:3128; export HTTP_PROXY=$HTTPS_PROXY
+
+Retry original command.

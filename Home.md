@@ -497,6 +497,7 @@ The dependencies for this check are:
 * /etc/cron.d/dirvish - A cron task which launches the cron job
 * /etc/dirvish/dirvish-cronjob - The cronjob that is run
 * /var/spool/nagios - The directory containing the dirvish.out file that is checked
+* /var/spool/nagios/check_dirvish - A check_dirvish script that exists in the /var/spool/nagios directory.
 
 ## 7. Troubleshooting
 
@@ -557,4 +558,3 @@ Test the token before updating!
 ### 7.2.4. Remove the token updater:
 
     `pdsh -g <gender> 'rm -f /root/update_tokens.sh'`
-

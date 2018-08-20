@@ -400,7 +400,7 @@ Exactly which storage checks to run, will depend on the type of hardware the clu
 
 #### 5.3.1.1. Install MegaCli via yum:
 
-    yum install megacli
+    yum install MegaCli
     
 Nothing else is required. The Nagios check scripts are written to use this tool directly.
 

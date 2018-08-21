@@ -493,7 +493,7 @@ Download the plugin from the masters branch:
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios/master/nagios-plugins/<Check name>
 
-## Updating an existing Check
+## Updating an Existing Check
 
 To update an existing check, use the following procedure:
 

@@ -535,6 +535,7 @@ The dependencies for this check are:
 * /etc/dirvish/dirvish-cronjob - The cronjob that is run
 * /var/spool/nagios - The directory containing the dirvish.out file that is checked
 * /var/spool/nagios/check_dirvish - A check_dirvish script that exists in the /var/spool/nagios directory.
+* /var/spool/nagios/dirvish.status - A status file used to prevent dirvish from repeatedly sending notifications in failure. Contains a flag "check_dirvish_status". When set to 0, the check_dirvish, will exit. When set to 1 (by the dirvish-cronjob), check_dirvish will proceed to check, then set it back to zero. 
 
 ## 7. Troubleshooting
 

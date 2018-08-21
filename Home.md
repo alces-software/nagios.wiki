@@ -511,8 +511,8 @@ Add to git
 
 You will then need to change to ALL other branches and perform the same process...
 
-   git branches
-   git checkout <next cluster>
+    git branch  
+    git checkout <next cluster> 
 
 Then repeat the previous set of instructions.
 

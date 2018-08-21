@@ -22,7 +22,7 @@
 7. [Updating an Existing Check](https://github.com/alces-software/nagios/wiki#updating-an-existing-check)
 8. Other dependencies
     1. Check Dirvish
-9. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
+9. [Troubleshooting](https://github.com/alces-software/nagios/wiki#9-Troubleshooting) 
 
 Notes:
   

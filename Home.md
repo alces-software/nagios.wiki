@@ -456,9 +456,13 @@ Restart Nagios
    
 ### 6. Adding a Service Check to a Host - Client Side Configuration
 
-Ensure that you the git branch you are "in" is the branch for the cluster with the member you wish to add a service check for.
+Ensure that the current branch is the branch for the cluster with the member you wish to add a service check for. Check this using
 
-    git checkout -b <cluster>
+    git branch
+
+If you need to switch to another branch:
+
+    git checkout <cluster>
 
 Open the nrds.cfg for the monitoring configuration profile this host should be a member of
 

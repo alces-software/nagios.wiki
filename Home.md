@@ -19,9 +19,9 @@
 6. [Adding a Service Check to a Host](https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host)
     1. Adding Service Checks to Hosts - Server Side Configuration
     1. Adding Service Checks to Hosts - Client Side Configuration
-7. Other dependencies
+8. Other dependencies
     1. Check Dirvish
-7. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
+9. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 
 
 Notes:
   
@@ -491,6 +491,38 @@ Update the NRDS config on the machine:
 Download the plugin from the masters branch:
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios/master/nagios-plugins/<Check name>
+
+## Updating an existing Check
+
+To update an existing check, use the following procedure:
+
+Ensure you are in the correct branch
+
+    git branch
+
+Make your edit or replacement upon the check of interest.
+
+Add to git
+
+    git add check_<check-to-update>
+    git commit -m "<Commit message>"
+    git push origin <cluster>
+
+You will then need to change to ALL other branches and perform the same process...
+
+   git branches
+   git checkout <next cluster>
+
+Then repeat the previous set of instructions.
+
+Login to the cluster you would like to make the update to
+
+    ssh <cluster>
+
+Run the update_check.sh command:
+
+    /usr/local/nrdp/clients/update_check.sh <check_name>
+
 
 ## Other Dependencies
 

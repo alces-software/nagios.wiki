@@ -19,6 +19,7 @@
 6. [Adding a Service Check to a Host](https://github.com/alces-software/nagios/wiki#6-adding-a-service-check-to-a-host)
     1. Adding Service Checks to Hosts - Server Side Configuration
     1. Adding Service Checks to Hosts - Client Side Configuration
+7. [Updating an Existing Check](https://github.com/alces-software/nagios/wiki#updating-an-existing-check)
 8. Other dependencies
     1. Check Dirvish
 9. [Troubleshooting](https://github.com/alces-software/nagios/wiki#7-Troubleshooting) 

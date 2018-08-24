@@ -38,7 +38,7 @@ installnrds.sh;
 All types of monitoring profiles for a given cluster are present in the client-configs directory.  
 3. Adds the users groups, creates directories, copies files in to place, adds the cron job.  
 
-### installchecks.sh
+#### installchecks.sh
 
 1. Creates the directory to contain the plugins/checks. 
 2. Reads the `nrds.cfg` config file that was copied into place by `installnrds.sh`. Any checks that are listed in the `nrds.cfg` are copied in to the plugins directory.
